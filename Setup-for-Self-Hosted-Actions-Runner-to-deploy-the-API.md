@@ -11,4 +11,6 @@
 5. After creating the **new User** on the VM for **Actions runner** follow the instructions specified on the page, download and extract the **runner package**
 
 6. After downloading the **runner package** go to the configure section and configure the runner, after configuring the runner, do not run ``` ./run.sh ``` this will only the **runner** in transient mode, to make the runner a **systemd** service run the command ``` sudo ./svc.sh install ```
+
+7. This will create a **systemd service** so the runner will automatically run even after VM restarts, after installing the runner, start the runner using the command ```sudo ./svc.sh start```, you can check the status of the runner using the command ```sudo ./svc.sh status```
  
