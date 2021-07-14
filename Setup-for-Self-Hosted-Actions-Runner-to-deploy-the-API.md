@@ -1,16 +1,22 @@
 # Steps for setting up the runner on VM
 
-1. Go to the settings tab in the GitHub project and click on the **Actions** tab on the left. Click [here](https://github.com/gita/bhagavad-gita-api/settings/actions)
+1. On your VM, create a new user with sudo privileges. Follow the instructions [here](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-20-04).
 
-2. There you'll notice **Runners** below the **Actions** tab, click on the **Runners** tab. Click [here](https://github.com/gita/bhagavad-gita-api/settings/actions/runners)
+2. SSH using the new user account and install [docker](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04) as well as [docker compose](https://docs.docker.com/compose/install/).
+**Note:** Make sure you add your user account to the docker group once docker is installed.
 
-3. On the **Runners** page click on **Add runner**. Click [here](https://github.com/gita/bhagavad-gita-api/settings/actions/runners/new)
+3. Go to the **Settings tab** in the GitHub project and click on the [Actions menu](https://github.com/gita/bhagavad-gita-api/settings/actions) on the sidebar.
 
-4. On the **Add runner** page choose the Operating System as **Linux** and Architecture type as **X64**, and follow the instructions mentioned below. Before following the instructions, keep in mind that installing the **Actions runner** with **root** user privileges is discouraged. It is advised to create a new User with non-root privileges and follow the instructions to add the runner.
+4. There, you'll notice the **Runners** tab under the **Actions** menu. Click on the [Runners](https://github.com/gita/bhagavad-gita-api/settings/actions/runners) tab.
 
-5. After creating the **new User** on the VM for **Actions runner** follow the instructions specified on the page, download and extract the **runner package**
+5. On the **Runners** page, click the [Add runner button](https://github.com/gita/bhagavad-gita-api/settings/actions/runners/new) that will take you to the **Add self-hosted runner** page.
 
-6. After downloading the **runner package** go to the configure section and configure the runner, after configuring the runner, do not run ``` ./run.sh ``` this will only the **runner** in transient mode, to make the runner a **systemd** service run the command ``` sudo ./svc.sh install ```
+6. On the **Add self-hosted runner** page, choose the Operating System as **Linux** and Architecture type as **X64**, and follow the instructions mentioned on the page.
 
-7. This will create a **systemd service** so the runner will automatically run even after VM restarts, after installing the runner, start the runner using the command ```sudo ./svc.sh start```, you can check the status of the runner using the command ```sudo ./svc.sh status```
- 
+7. After downloading the **runner package**, go to the **configure section** and configure the runner. 
+
+8. After configuring the runner, do not run ``` ./run.sh ```. This will only the **runner** in transient mode. To make the runner a **systemd** service, run the command ``` sudo ./svc.sh install ```
+This will create a **systemd service** so the runner will automatically run even after the VM restarts. 
+
+10. After installing the runner, start the runner using the command ```sudo ./svc.sh start```.
+You can check the status of the runner using the command ```sudo ./svc.sh status```.
