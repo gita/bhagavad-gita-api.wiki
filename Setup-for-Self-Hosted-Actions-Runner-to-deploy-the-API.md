@@ -20,3 +20,7 @@ This will create a **systemd service** so the runner will automatically run even
 
 10. After installing the runner, start the runner using the command ```sudo ./svc.sh start```.
 You can check the status of the runner using the command ```sudo ./svc.sh status```.
+
+### Permission Error
+If you get a permissions error at the `build docker images` step when deploying the code from Github Actions to the VM, follow the instructions in the first answer below to add your user to the docker group.
+https://stackoverflow.com/questions/48957195/how-to-fix-docker-got-permission-denied-issue/48957722#48957722
